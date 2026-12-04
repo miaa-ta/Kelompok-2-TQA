@@ -1,0 +1,15 @@
+﻿✔ UT-01 normalisasi tiga format nomor (830.8389ms)
+✔ UT-02 parameter pesan WhatsApp terurai utuh (0.188ms)
+✔ BB-01 batas harga Rp49999 (1172.4797ms)
+✔ BB-02 batas harga Rp50000 (72.5017ms)
+✔ BB-03 batas harga Rp50001 (61.8149ms)
+✔ BB-04 pencarian mengabaikan kapitalisasi dan spasi tepi (55.8539ms)
+✔ INT-01 kategori dan tautan pesan produk dari fixture (53.7291ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2967.3791
