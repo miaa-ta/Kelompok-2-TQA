@@ -1,9 +1,9 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { after, before, test } from 'node:test';
+import { after, before, describe, test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const app = resolve(process.argv[2] ?? '.');
@@ -98,3 +98,38 @@ test('INT-01 kategori dan tautan pesan produk dari fixture', async () => {
 
 
 
+
+if (process.argv.includes('--selenium')) {
+  const { Builder, By } = await import('selenium-webdriver');
+  const edge = await import('selenium-webdriver/edge.js');
+  describe('Selenium Edge', () => {
+    let driver;
+    before(async () => {
+      const options = new edge.Options().addArguments('--headless=new', '--window-size=1440,1000');
+      driver = await new Builder().forBrowser('MicrosoftEdge').setEdgeOptions(options).build();
+      await driver.manage().setTimeouts({ pageLoad: 60000 });
+    });
+    after(async () => { await driver?.quit(); });
+    for (const [id, query, tenda, kompor] of [
+      ['BB-01', 'maks=49999', false, true],
+      ['BB-02', 'maks=50000', true, true],
+      ['BB-03', 'maks=50001', true, true],
+      ['BB-04', 'q=%20TeNdA%20', true, false],
+      ['INT-01', 'kategori=tenda', true, false],
+    ]) {
+      test(id + ' ' + query, async () => {
+        await driver.get(base + '/katalog?' + query);
+        const body = await driver.findElement(By.css('body'));
+        await driver.wait(async () => (await body.getText()).includes(tenda ? 'Tenda QA' : 'Kompor QA'), 10000);
+        const text = await body.getText();
+        assert.equal(text.includes('Tenda QA'), tenda, text);
+        assert.equal(text.includes('Kompor QA'), kompor, text);
+        if (id === 'INT-01') {
+          const links = await driver.findElements(By.css('a[href^="https://wa.me/6281234000000?"]'));
+          const urls = await Promise.all(links.map(link => link.getAttribute('href')));
+          assert.ok(urls.some(url => new URL(url).searchParams.get('text')?.includes('mau sewa Tenda QA.')));
+        }
+      });
+    }
+  });
+}

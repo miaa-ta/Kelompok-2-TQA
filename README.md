@@ -20,3 +20,14 @@ Gunakan [ISO/IEC/IEEE 29119-1:2022](https://standards.ieee.org/ieee/29119-1/1077
 
 “Testing is the process of executing a program with the intent of finding errors.” — Glenford J. Myers dkk., [The Art of Software Testing, bab 1](https://www.oreilly.com/library/view/the-art-of/9780471469124/9780471469124_the_psychology_of_testing.html). Batas Rp49.999, Rp50.000, dan Rp50.001 memeriksa apakah item Rp50.000 disertakan tepat pada batas harga, perilaku yang menentukan apakah calon penyewa melihat item sesuai anggarannya. [ISTQB CTFL v4.0.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)
 
+
+## Selenium dengan Microsoft Edge
+
+Pasang Edge dan jalankan perintah berikut dari direktori QA. Selenium Manager memerlukan akses jaringan untuk mengunduh driver jika belum tersedia.
+
+```powershell
+npm.cmd install
+node .\uji-katalog.mjs "C:\path\ke\pisangan-outdoor" --selenium
+```
+
+Opsi ini menambahkan lima uji browser ke suite awal. BB-01 hingga BB-03 memeriksa batas harga, BB-04 memeriksa pencarian dan INT-01 memeriksa kategori serta isi tautan WhatsApp tanpa mengirim pesan.

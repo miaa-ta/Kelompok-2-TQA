@@ -1,0 +1,4 @@
+{
+  "private": true,
+  "dependencies": { "selenium-webdriver": "4.28.1" }
+}
