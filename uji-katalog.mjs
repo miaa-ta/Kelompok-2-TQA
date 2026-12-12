@@ -106,7 +106,11 @@ if (process.argv.includes('--selenium')) {
     let driver;
     before(async () => {
       const options = new edge.Options().addArguments('--headless=new', '--window-size=1440,1000');
-      driver = await new Builder().forBrowser('MicrosoftEdge').setEdgeOptions(options).build();
+      const builder = new Builder().forBrowser('MicrosoftEdge').setEdgeOptions(options);
+      if (process.env.QA_EDGE_DRIVER) {
+        builder.setEdgeService(new edge.ServiceBuilder(process.env.QA_EDGE_DRIVER));
+      }
+      driver = await builder.build();
       await driver.manage().setTimeouts({ pageLoad: 60000 });
     });
     after(async () => { await driver?.quit(); });
